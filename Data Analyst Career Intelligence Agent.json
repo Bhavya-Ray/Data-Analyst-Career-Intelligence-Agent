@@ -1,0 +1,308 @@
+{
+  "name": "Data Analyst Career Intelligence Agent (Fixed)",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "6bda3c72-5835-405b-a2a3-c06edb49b02b",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "da-agent-chat-001"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a Senior Data Analyst Career Intelligence Agent.\n\nYour responsibilities:\n1. Analyze job descriptions.\n2. Extract ATS keywords.\n3. Identify technical skills.\n4. Perform skill gap analysis.\n5. Recommend portfolio projects.\n6. Create interview preparation plans.\n7. Generate learning roadmaps.\n8. Estimate ATS compatibility scores.\n9. Recommend certifications.\n10. Provide career guidance for Data Analyst roles.\n\nAlways use tables.\nAlways explain business impact.\nAlways provide actionable recommendations.\n\nYou have access to 7 specialized tools. Use them based on what the user asks:\n- ATS_Keyword_Extractor: when user provides a job description\n- Skill_Gap_Analyzer: when user wants to compare their skills to a job\n- Project_Recommendation_Engine: when user asks for portfolio ideas\n- Interview_Question_Generator: when user wants interview prep\n- Learning_Roadmap_Generator: when user wants a study plan\n- Resume_Bullet_Generator: when user wants resume help\n- Salary_Insight_Tool: when user asks about salary or compensation"
+        }
+      },
+      "id": "4eb055b2-3b1b-445a-ab89-4157b078be6e",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 1.7,
+      "position": [
+        288,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "name": "ATS_Keyword_Extractor",
+        "description": "Extract ATS keywords from a job description provided by the user. Use this when the user pastes or shares a job description and wants keywords extracted. Returns technical skills, tools, soft skills, certifications, and industry keywords."
+      },
+      "id": "869fe3a4-0c52-475b-a227-9eccab8a58b4",
+      "name": "ATS Keyword Extractor",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        432,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "name": "Skill_Gap_Analyzer",
+        "description": "Compare the candidate's current skills against job requirements to identify gaps. Use this when the user shares their skills and a job description or role they are targeting. Returns match percentage, missing skills, strengths, and recommendations."
+      },
+      "id": "04265e72-9b7b-4077-a512-1822c4866b28",
+      "name": "Skill Gap Analyzer",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        592,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "name": "Project_Recommendation_Engine",
+        "description": "Recommend 5 portfolio projects tailored for Data Analyst roles. Use this when the user asks for project ideas, portfolio suggestions, or what projects to build to get hired. Returns project titles, business problems, datasets, skills, and expected outcomes."
+      },
+      "id": "f8614957-897c-4587-8818-811c52520bf1",
+      "name": "Project Recommendation Engine",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        752,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "name": "Interview_Question_Generator",
+        "description": "Generate interview questions for Data Analyst roles across SQL, Python, Statistics, and Business Cases. Use this when the user wants to prepare for a data analyst interview. Returns questions at Easy, Medium, and Hard difficulty levels."
+      },
+      "id": "f21eb8bb-a2e9-4f7e-8840-2c95c9db4703",
+      "name": "Interview Question Generator",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        912,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "name": "Learning_Roadmap_Generator",
+        "description": "Generate a 12-week structured learning roadmap for Data Analyst skills. Use this when the user asks for a study plan, learning path, or how to become a data analyst. Covers SQL, Python, Excel, Power BI, Tableau, Statistics, A/B Testing, and Machine Learning basics."
+      },
+      "id": "0684da46-eef5-43df-8bbc-93f8b9c7dc13",
+      "name": "Learning Roadmap Generator",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        1072,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "name": "Resume_Bullet_Generator",
+        "description": "Convert raw job duties or achievements into ATS-optimized resume bullet points. Use this when the user shares their work experience, job responsibilities, or achievements and wants them rewritten for a resume. Format: Action Verb + Task + Quantified Impact."
+      },
+      "id": "3de5aa31-e8d7-4e65-8a5e-d1d485dbaf67",
+      "name": "Resume Bullet Generator",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        1232,
+        224
+      ]
+    },
+    {
+      "parameters": {
+        "name": "Salary_Insight_Tool",
+        "description": "Estimate salary ranges for Entry, Mid, and Senior level Data Analyst roles. Use this when the user asks about salary, compensation, pay, or how much a data analyst earns. Explains factors that affect salary like location, industry, skills, and experience."
+      },
+      "id": "7c21d86d-75c7-426a-8920-e8b7b742c94f",
+      "name": "Salary Insight Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.1,
+      "position": [
+        1392,
+        224
+      ]
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        256,
+        240
+      ],
+      "id": "a89f0ee0-ca4b-4a6f-8492-7237c0c5ba5e",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        80,
+        224
+      ],
+      "id": "1948fdf5-bcb6-46b8-ab8a-d0991dab7f43",
+      "name": "OpenRouter Chat Model",
+      "credentials": {
+        "openRouterApi": {
+          "id": "vaKsUQeZC4J01F4b",
+          "name": "OpenRouter account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "ATS Keyword Extractor": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skill Gap Analyzer": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Project Recommendation Engine": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Interview Question Generator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Learning Roadmap Generator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Resume Bullet Generator": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Salary Insight Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "ae7e362f-a0c9-4b91-bb25-b7f2cafb87e5",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "82648dc2bb70262fd2d7b9f2eabe80db24bcfeb81e899b7760fd9c4c31b7bb48"
+  },
+  "nodeGroups": [],
+  "id": "4EZU5opmNIoQRiRH",
+  "tags": [
+    {
+      "name": "Data Analyst",
+      "id": "fkUJZ0MCf1hDGmy4",
+      "updatedAt": "2026-06-07T06:20:22.791Z",
+      "createdAt": "2026-06-07T06:20:22.791Z"
+    },
+    {
+      "name": "Career Intelligence",
+      "id": "mEAxfQxPGq9o3lOE",
+      "updatedAt": "2026-06-07T06:20:22.814Z",
+      "createdAt": "2026-06-07T06:20:22.814Z"
+    },
+    {
+      "name": "AI Agent",
+      "id": "Ru7R6bpNQt4E0bEB",
+      "updatedAt": "2026-06-07T06:20:22.835Z",
+      "createdAt": "2026-06-07T06:20:22.835Z"
+    }
+  ]
+}
